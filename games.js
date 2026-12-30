@@ -6,7 +6,7 @@
 //   - To hide a game for a while, put // in front of its line.
 //   - The icon is a drawing in a 24 x 24 box, in thin lines. Leave it as '' and a gamepad is used.
 const GAMES = [
-  ['Dublin', 'https://beforeidie.live/', '<path d="M12 2.3L11 2.4L10 2.8L9.2 3.4L8.6 4.2L8.2 5.1L8.1 5.6L8 7.7L7.8 8.7L7.4 9.6L6.2 11.3L5.7 12.2L5.4 13.2L5.2 14.7L5.3 15.7L5.7 16.7L6.3 17.5L7.1 18.2L8 18.6L9.4 19.1L10.5 19.3L12 19.4L13.5 19.3L14.6 19.1L16 18.6L16.9 18.2L17.7 17.5L18.3 16.7L18.7 15.7L18.8 14.7L18.6 13.2L18.3 12.2L17.8 11.3L16.6 9.6L16.2 8.7L16 7.7L15.9 5.6L15.8 5.1L15.4 4.2L14.8 3.4L14 2.8L13 2.4L12 2.3ZM7.9 11.9L7.6 13.4L7.6 14.1L7.7 15L8.1 16.3L8.8 17.6M16.1 11.9L16.4 13.4L16.4 14.1L16.3 15L15.9 16.3L15.2 17.6M10.2 19.4L10.2 21.6L10.2 21.7L8.9 21.7M13.8 19.4L13.8 21.6L13.8 21.7L15.1 21.7M10.2 21.7L11.2 21.7M13.8 21.7L12.8 21.7M12 6.6L12.4 6.6L12.8 6.8L13.2 7L13.4 7.3L13.5 7.7L13.4 8.2L13.3 8.5L12 10.2L10.7 8.5L10.6 8.2L10.5 7.7L10.6 7.3L10.8 7L11.2 6.8L11.6 6.6L12 6.6"/><path class="ey" d="M9.9 6v.01M14.1 6v.01"/>'],
+  ['McGull', 'https://beforeidie.live/', '<path d="M12 2.3L11 2.4L10 2.8L9.2 3.4L8.6 4.2L8.2 5.1L8.1 5.6L8 7.7L7.8 8.7L7.4 9.6L6.2 11.3L5.7 12.2L5.4 13.2L5.2 14.7L5.3 15.7L5.7 16.7L6.3 17.5L7.1 18.2L8 18.6L9.4 19.1L10.5 19.3L12 19.4L13.5 19.3L14.6 19.1L16 18.6L16.9 18.2L17.7 17.5L18.3 16.7L18.7 15.7L18.8 14.7L18.6 13.2L18.3 12.2L17.8 11.3L16.6 9.6L16.2 8.7L16 7.7L15.9 5.6L15.8 5.1L15.4 4.2L14.8 3.4L14 2.8L13 2.4L12 2.3ZM7.9 11.9L7.6 13.4L7.6 14.1L7.7 15L8.1 16.3L8.8 17.6M16.1 11.9L16.4 13.4L16.4 14.1L16.3 15L15.9 16.3L15.2 17.6M10.2 19.4L10.2 21.6L10.2 21.7L8.9 21.7M13.8 19.4L13.8 21.6L13.8 21.7L15.1 21.7M10.2 21.7L11.2 21.7M13.8 21.7L12.8 21.7M12 6.6L12.4 6.6L12.8 6.8L13.2 7L13.4 7.3L13.5 7.7L13.4 8.2L13.3 8.5L12 10.2L10.7 8.5L10.6 8.2L10.5 7.7L10.6 7.3L10.8 7L11.2 6.8L11.6 6.6L12 6.6"/><path class="ey" d="M9.9 6v.01M14.1 6v.01"/>'],
   ['Lukeni', 'https://haphfles.github.io/voltadomundo/', '<path d="M6.5 2C16.5 5 16.5 18.5 8 22.5M6.5 2L8 22.5"/><circle cx="17" cy="16" r="3.8"/>'],
   ['Trash', 'https://haphfles.github.io/trash/', '<path d="M4.5 6H19.5M9 6V3.5H15V6M6 6L7.2 21.5H16.8L18 6"/><path class="ey" d="M10 11v.01M14 11v.01"/>'],
   ['xxx', 'https://haphfles.github.io/xxx/', '<path d="M4.5 3.5L8.8 6.6Q12 5.7 15.2 6.6L19.5 3.5V12.5C19.5 17.5 16.2 20.5 12 20.5S4.5 17.5 4.5 12.5ZM10.9 14.2H13.1L12 15.5ZM12 15.5C12 17 10.2 17.3 9.5 16.3M12 15.5C12 17 13.8 17.3 14.5 16.3"/><path class="ey" d="M8.8 11.2v.01M15.2 11.2v.01"/>'],
@@ -15,6 +15,7 @@ const GAMES = [
   ['JOB', 'https://haphfles.github.io/job/', '<path d="M7.8 8.6L7.2 2.2H16.8L16.2 8.6M3.6 8.6H20.4M7.6 6.2H10.6M13.4 6.2H16.4M10.6 5H13.4V7.4H10.6ZM6.4 8.8C5 13.6 6 18 8.4 19.6L10 19L12 22L14 19L15.6 19.6C18 18 19 13.6 17.6 8.8M6.2 12.6C7.6 12.6 8 14.2 9 14.6M17.8 12.6C16.4 12.6 16 14.2 15 14.6M12 15C11 13.9 9.6 14 8.8 15.4C10 16.4 11.4 16.2 12 15C12.6 16.2 14 16.4 15.2 15.4C14.4 14 13 13.9 12 15Z"/><path class="ey" d="M10.1 11.4v.01M13.9 11.4v.01"/>'],
 ];
 const NAME = 'Rafa Ferla';
+const ROLE = 'Art Director';
 
 // ---------------------------------------------------------------- nothing to change below here
 (() => {
@@ -29,20 +30,22 @@ const CSS = `#by{position:fixed;z-index:9;left:22px;bottom:18px;display:flex;ali
 #by:not(.on) button svg:first-child,#by.on button svg:last-child{color:var(--inv,#13242a)}
 #by div{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;max-width:calc(100vw - 150px);visibility:hidden;opacity:0;transform:translateX(-10px);transition:opacity .35s,transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s .45s}
 #by.on div{visibility:visible;opacity:1;transform:none;transition-delay:0s}
-#by b{font-weight:600;white-space:nowrap}
+#by b{display:grid;gap:5px;font-weight:600;white-space:nowrap}
+#by i{all:unset;font-weight:400;opacity:.85}
+#by b>i{font-size:.82em}
 #by div svg{flex:none;margin:0 -8px 0 0;padding-left:20px;border-left:1px solid;box-sizing:content-box}
 #by a{color:inherit;text-decoration:none;padding:12px 0;opacity:.9}
 #by a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
 #by :focus-visible{outline:2px solid;outline-offset:3px}
 @media(max-width:760px){#by{left:14px;bottom:calc(10px + env(safe-area-inset-bottom))}#by div{position:absolute;flex-wrap:nowrap;left:4px;bottom:calc(100% + 12px);flex-direction:column;align-items:flex-start;gap:0;transform:translateY(8px)}#by b{padding-bottom:12px}#by div svg{margin:0 0 4px -2px;padding:0;border:0}}
-@media(min-width:761px) and (max-width:1400px){#by.Dublin div#others{position:absolute;left:4px;bottom:calc(100% + 12px);flex-flow:column nowrap;align-items:flex-start;gap:0}#by.Dublin #others b{padding-bottom:12px}#by.Dublin #others svg{margin:0 0 4px -2px;padding:0;border:0}}
+@media(min-width:761px) and (max-width:1400px){#by.McGull div#others{position:absolute;left:4px;bottom:calc(100% + 12px);flex-flow:column nowrap;align-items:flex-start;gap:0}#by.McGull #others b{padding-bottom:12px}#by.McGull #others svg{margin:0 0 4px -2px;padding:0;border:0}}
 @media(prefers-reduced-motion:reduce){#by *,#by button::before{transition:none!important}}`;
 const place = u => u.toLowerCase().replace(/^https?:\/\/(www\.)?/, '').replace(/index\.html$/, ''), tag = document.currentScript?.dataset.game;
-const me = GAMES.find(g => place(location.href).startsWith(place(g[1]))) || GAMES.find(g => g[0] === tag) || ['', '', PAD];
+const me = GAMES.find(g => place(location.href).startsWith(place(g[1]))) || GAMES.find(g => g[0] === (tag === 'Dublin' ? 'McGull' : tag)) || ['', '', PAD];
 const start = () => {
   document.getElementById('by')?.remove(); // an older switch
   const by = document.createElement('nav'), css = document.createElement('style'), svg = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d || PAD}</svg>`; css.textContent = CSS; by.id = 'by'; by.className = me[0].replace(/\W/g, '');
-  by.innerHTML = `<button type="button" role="switch" aria-checked="false" aria-label="The man behind ${me[0] || 'the game'}">${svg(me[2])}${svg(MAN)}</button><div id="others"><b>${NAME}</b>${svg(PAD)}${GAMES.filter(g => g !== me).map(g => `<a href="${g[1]}">${g[0]}</a>`).join('')}</div>`;
+  by.innerHTML = `<button type="button" role="switch" aria-checked="false" aria-label="The man behind ${me[0] || 'the game'}">${svg(me[2])}${svg(MAN)}</button><div id="others"><b><span><i>by</i> ${NAME}</span><i>${ROLE}</i></b>${svg(PAD)}${GAMES.filter(g => g !== me).map(g => `<a href="${g[1]}">${g[0]}</a>`).join('')}</div>`;
   const b = by.firstChild; b.onclick = () => { b.setAttribute('aria-checked', by.classList.toggle('on')); b.blur(); };
   for (const n of ['pointerdown', 'mousedown', 'touchstart']) by.addEventListener(n, e => e.stopPropagation(), { passive: true });
   document.head.append(css); document.body.append(by);
