@@ -5,6 +5,7 @@
 //   - The names appear in this order. Each game leaves itself out.
 //   - To hide a game for a while, put // in front of its line.
 //   - The icon is a drawing in a 24 x 24 box, in thin lines. Leave it as '' and a gamepad is used.
+//   - The same icon goes on the browser tab, white on dark, unless the game's page already has its own.
 const GAMES = [
   ['McGull', 'https://beforeidie.live/', '<path d="M12 2.3L11 2.4L10 2.8L9.2 3.4L8.6 4.2L8.2 5.1L8.1 5.6L8 7.7L7.8 8.7L7.4 9.6L6.2 11.3L5.7 12.2L5.4 13.2L5.2 14.7L5.3 15.7L5.7 16.7L6.3 17.5L7.1 18.2L8 18.6L9.4 19.1L10.5 19.3L12 19.4L13.5 19.3L14.6 19.1L16 18.6L16.9 18.2L17.7 17.5L18.3 16.7L18.7 15.7L18.8 14.7L18.6 13.2L18.3 12.2L17.8 11.3L16.6 9.6L16.2 8.7L16 7.7L15.9 5.6L15.8 5.1L15.4 4.2L14.8 3.4L14 2.8L13 2.4L12 2.3ZM7.9 11.9L7.6 13.4L7.6 14.1L7.7 15L8.1 16.3L8.8 17.6M16.1 11.9L16.4 13.4L16.4 14.1L16.3 15L15.9 16.3L15.2 17.6M10.2 19.4L10.2 21.6L10.2 21.7L8.9 21.7M13.8 19.4L13.8 21.6L13.8 21.7L15.1 21.7M10.2 21.7L11.2 21.7M13.8 21.7L12.8 21.7M12 6.6L12.4 6.6L12.8 6.8L13.2 7L13.4 7.3L13.5 7.7L13.4 8.2L13.3 8.5L12 10.2L10.7 8.5L10.6 8.2L10.5 7.7L10.6 7.3L10.8 7L11.2 6.8L11.6 6.6L12 6.6"/><path class="ey" d="M9.9 6v.01M14.1 6v.01"/>'],
   ['Lukeni', 'https://haphfles.github.io/voltadomundo/', '<path d="M6.5 2C16.5 5 16.5 18.5 8 22.5M6.5 2L8 22.5"/><circle cx="17" cy="16" r="3.8"/>'],
@@ -15,6 +16,7 @@ const GAMES = [
   ['JOB', 'https://haphfles.github.io/job/', '<path d="M7.8 8.6L7.2 2.2H16.8L16.2 8.6M3.6 8.6H20.4M7.6 6.2H10.6M13.4 6.2H16.4M10.6 5H13.4V7.4H10.6ZM6.4 8.8C5 13.6 6 18 8.4 19.6L10 19L12 22L14 19L15.6 19.6C18 18 19 13.6 17.6 8.8M6.2 12.6C7.6 12.6 8 14.2 9 14.6M17.8 12.6C16.4 12.6 16 14.2 15 14.6M12 15C11 13.9 9.6 14 8.8 15.4C10 16.4 11.4 16.2 12 15C12.6 16.2 14 16.4 15.2 15.4C14.4 14 13 13.9 12 15Z"/><path class="ey" d="M10.1 11.4v.01M13.9 11.4v.01"/>'],
   ['DART Coaster', 'https://haphfles.github.io/dart/', '<path d="M5 18V8C5 4.6 7.2 2.8 12 2.8S19 4.6 19 8V18ZM7.4 7.6H11V12.4H7.4ZM13 7.6H16.6V12.4H13ZM7.6 18L5.6 21.6M16.4 18L18.4 21.6M6.8 19.8H17.2"/><path class="ey" d="M8.2 15.3v.01M15.8 15.3v.01"/>'],
   ['Rider', 'https://haphfles.github.io/rider/', '<circle cx="5" cy="18" r="3.5"/><circle cx="19" cy="18" r="3.5"/><path d="M5 18L8.8 13H16.4L11.6 18H5M19 18L15.6 9H18.4M8.8 13H2.2V3.6H11V13M2.2 6.6H11"/>'],
+  ['Dive', 'https://haphfles.github.io/dive/', '<path d="M5.5 7H15.5A3 3 0 0 1 18.5 10V12.5A3.5 3.5 0 0 1 15 16C12.8 16 12.5 13.2 10.5 13.2S8.2 16 6 16A3.5 3.5 0 0 1 2.5 12.5V10A3 3 0 0 1 5.5 7ZM21.5 2.5V16.5C21.5 19.2 19.8 21 17.2 21H12.5"/><path class="ey" d="M7 10.6v.01M14 10.6v.01"/>'],
 ];
 const NAME = 'Rafa Ferla';
 const ROLE = 'Art Director';
@@ -52,5 +54,13 @@ const start = () => {
   for (const n of ['pointerdown', 'mousedown', 'touchstart']) by.addEventListener(n, e => e.stopPropagation(), { passive: true });
   document.head.append(css); document.body.append(by);
 };
+// the icon on the browser tab: this game's drawing. A page that has its own keeps it ("data:," means none)
+const tab = () => {
+  const own = [...document.querySelectorAll('link[rel~=icon]')]; if (own.some(l => l.getAttribute('href') && l.getAttribute('href') !== 'data:,')) return; own.forEach(l => l.remove());
+  const art = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24"><style>.ey{stroke-width:2.6}</style><rect width="24" height="24" rx="5.5" fill="#13242a"/><g transform="translate(12 12) scale(.8) translate(-12 -12)" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${me[2] || PAD}</g></svg>`, url = 'data:image/svg+xml,' + encodeURIComponent(art);
+  const put = (type, href) => { document.querySelectorAll('link[data-tab]').forEach(l => l.remove()); const l = document.createElement('link'); l.rel = 'icon'; l.type = type; l.href = href; l.dataset.tab = ''; document.head.append(l); };
+  put('image/svg+xml', url); const i = new Image(); i.onload = () => { try { const c = document.createElement('canvas'); c.width = c.height = 64; c.getContext('2d').drawImage(i, 0, 0, 64, 64); put('image/png', c.toDataURL()); } catch { } }; i.src = url; // as a plain picture too, for browsers that do not take drawings
+};
+tab();
 document.readyState === 'loading' ? addEventListener('DOMContentLoaded', start) : start();
 })();
